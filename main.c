@@ -12,7 +12,7 @@ extern CELL CURRENT_CELL;
 extern ABSOLUTE_DIRECTION CURRENT_ABSOLUTE_DIRECTION;
 
 // Path Finding from Home to goal and goal to home. Vice versa
-void gotoGoal();
+void gotoGoal(CELL goal);
 
 void gotoGoal(CELL goal)
 {

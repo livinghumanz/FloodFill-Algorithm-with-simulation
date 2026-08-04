@@ -1,0 +1,3 @@
+W:\tools\cmake\bin\cmake.exe -E rm -f CMakeFiles\MyCProject.dir/objects.a
+W:\tools\w64devkit\bin\ar.exe qc CMakeFiles\MyCProject.dir/objects.a @CMakeFiles\MyCProject.dir\objects1.rsp
+W:\tools\w64devkit\bin\gcc.exe -g -Wl,--whole-archive CMakeFiles\MyCProject.dir/objects.a -Wl,--no-whole-archive -o MyCProject.exe -Wl,--out-implib,libMyCProject.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\MyCProject.dir\linkLibs.rsp

@@ -1,0 +1,132 @@
+{
+	"kind" : "toolchains",
+	"toolchains" : 
+	[
+		{
+			"compiler" : 
+			{
+				"id" : "GNU",
+				"implicit" : 
+				{
+					"includeDirectories" : 
+					[
+						"W:/tools/w64devkit/lib/gcc/i686-w64-mingw32/16.1.0/include",
+						"W:/tools/w64devkit/lib/gcc/i686-w64-mingw32/16.1.0/include-fixed",
+						"W:/tools/w64devkit/include"
+					],
+					"linkDirectories" : 
+					[
+						"W:/tools/w64devkit/lib/gcc/i686-w64-mingw32/16.1.0",
+						"W:/tools/w64devkit/lib/gcc",
+						"W:/tools/w64devkit/lib"
+					],
+					"linkFrameworkDirectories" : [],
+					"linkLibraries" : 
+					[
+						"mingw32",
+						"gcc",
+						"mingwex",
+						"kernel32",
+						"pthread",
+						"advapi32",
+						"shell32",
+						"user32",
+						"kernel32",
+						"mingw32",
+						"gcc",
+						"mingwex",
+						"kernel32"
+					]
+				},
+				"path" : "W:/tools/w64devkit/bin/gcc.exe",
+				"version" : "16.1.0"
+			},
+			"language" : "C",
+			"sourceFileExtensions" : 
+			[
+				"c",
+				"m"
+			]
+		},
+		{
+			"compiler" : 
+			{
+				"id" : "GNU",
+				"implicit" : 
+				{
+					"includeDirectories" : 
+					[
+						"W:/tools/w64devkit/lib/gcc/i686-w64-mingw32/16.1.0/include/c++",
+						"W:/tools/w64devkit/lib/gcc/i686-w64-mingw32/16.1.0/include/c++/i686-w64-mingw32",
+						"W:/tools/w64devkit/lib/gcc/i686-w64-mingw32/16.1.0/include/c++/backward",
+						"W:/tools/w64devkit/lib/gcc/i686-w64-mingw32/16.1.0/include",
+						"W:/tools/w64devkit/lib/gcc/i686-w64-mingw32/16.1.0/include-fixed",
+						"W:/tools/w64devkit/include"
+					],
+					"linkDirectories" : 
+					[
+						"W:/tools/w64devkit/lib/gcc/i686-w64-mingw32/16.1.0",
+						"W:/tools/w64devkit/lib/gcc",
+						"W:/tools/w64devkit/lib"
+					],
+					"linkFrameworkDirectories" : [],
+					"linkLibraries" : 
+					[
+						"stdc++",
+						"mingw32",
+						"gcc",
+						"mingwex",
+						"kernel32",
+						"pthread",
+						"advapi32",
+						"shell32",
+						"user32",
+						"kernel32",
+						"mingw32",
+						"gcc",
+						"mingwex",
+						"kernel32"
+					]
+				},
+				"path" : "W:/tools/w64devkit/bin/g++.exe",
+				"version" : "16.1.0"
+			},
+			"language" : "CXX",
+			"sourceFileExtensions" : 
+			[
+				"C",
+				"M",
+				"c++",
+				"cc",
+				"cpp",
+				"cxx",
+				"mm",
+				"mpp",
+				"CPP",
+				"ixx",
+				"cppm",
+				"ccm",
+				"cxxm",
+				"c++m"
+			]
+		},
+		{
+			"compiler" : 
+			{
+				"implicit" : {},
+				"path" : "W:/tools/w64devkit/bin/windres.exe"
+			},
+			"language" : "RC",
+			"sourceFileExtensions" : 
+			[
+				"rc",
+				"RC"
+			]
+		}
+	],
+	"version" : 
+	{
+		"major" : 1,
+		"minor" : 1
+	}
+}

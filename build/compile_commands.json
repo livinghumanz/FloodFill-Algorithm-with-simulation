@@ -1,0 +1,38 @@
+[
+{
+  "directory": "W:/FreelanceProjects/RaspRover_Hackathon/build",
+  "command": "W:\\tools\\w64devkit\\bin\\gcc.exe  @CMakeFiles/MyCProject.dir/includes_C.rsp -g -o CMakeFiles\\MyCProject.dir\\Locomotion.c.obj -c W:\\FreelanceProjects\\RaspRover_Hackathon\\Locomotion.c",
+  "file": "W:/FreelanceProjects/RaspRover_Hackathon/Locomotion.c",
+  "output": "CMakeFiles/MyCProject.dir/Locomotion.c.obj"
+},
+{
+  "directory": "W:/FreelanceProjects/RaspRover_Hackathon/build",
+  "command": "W:\\tools\\w64devkit\\bin\\gcc.exe  @CMakeFiles/MyCProject.dir/includes_C.rsp -g -o CMakeFiles\\MyCProject.dir\\Simulation\\simulator.c.obj -c W:\\FreelanceProjects\\RaspRover_Hackathon\\Simulation\\simulator.c",
+  "file": "W:/FreelanceProjects/RaspRover_Hackathon/Simulation/simulator.c",
+  "output": "CMakeFiles/MyCProject.dir/Simulation/simulator.c.obj"
+},
+{
+  "directory": "W:/FreelanceProjects/RaspRover_Hackathon/build",
+  "command": "W:\\tools\\w64devkit\\bin\\gcc.exe  @CMakeFiles/MyCProject.dir/includes_C.rsp -g -o CMakeFiles\\MyCProject.dir\\costAlgorithm.c.obj -c W:\\FreelanceProjects\\RaspRover_Hackathon\\costAlgorithm.c",
+  "file": "W:/FreelanceProjects/RaspRover_Hackathon/costAlgorithm.c",
+  "output": "CMakeFiles/MyCProject.dir/costAlgorithm.c.obj"
+},
+{
+  "directory": "W:/FreelanceProjects/RaspRover_Hackathon/build",
+  "command": "W:\\tools\\w64devkit\\bin\\gcc.exe  @CMakeFiles/MyCProject.dir/includes_C.rsp -g -o CMakeFiles\\MyCProject.dir\\main.c.obj -c W:\\FreelanceProjects\\RaspRover_Hackathon\\main.c",
+  "file": "W:/FreelanceProjects/RaspRover_Hackathon/main.c",
+  "output": "CMakeFiles/MyCProject.dir/main.c.obj"
+},
+{
+  "directory": "W:/FreelanceProjects/RaspRover_Hackathon/build",
+  "command": "W:\\tools\\w64devkit\\bin\\gcc.exe  @CMakeFiles/MyCProject.dir/includes_C.rsp -g -o CMakeFiles\\MyCProject.dir\\maze.c.obj -c W:\\FreelanceProjects\\RaspRover_Hackathon\\maze.c",
+  "file": "W:/FreelanceProjects/RaspRover_Hackathon/maze.c",
+  "output": "CMakeFiles/MyCProject.dir/maze.c.obj"
+},
+{
+  "directory": "W:/FreelanceProjects/RaspRover_Hackathon/build",
+  "command": "W:\\tools\\w64devkit\\bin\\gcc.exe  @CMakeFiles/MyCProject.dir/includes_C.rsp -g -o CMakeFiles\\MyCProject.dir\\queue.c.obj -c W:\\FreelanceProjects\\RaspRover_Hackathon\\queue.c",
+  "file": "W:/FreelanceProjects/RaspRover_Hackathon/queue.c",
+  "output": "CMakeFiles/MyCProject.dir/queue.c.obj"
+}
+]
