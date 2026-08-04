@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RatRocket MakerFair Presentation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background: #f8fafc;
+      color: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body, html {
+      margin: 0;
+      min-height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.15), transparent 25%),
+                  radial-gradient(circle at bottom right, rgba(239, 68, 68, 0.14), transparent 22%),
+                  #f8fafc;
+      color: #111827;
+    }
+
+    .presentation {
+      width: 100vw;
+      min-height: 100vh;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+    }
+
+    .slide {
+      width: 100%;
+      max-width: 1500px;
+      min-height: calc(100vh - 68px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(248, 250, 252, 1));
+      border: 1px solid rgba(34, 197, 94, 0.12);
+      box-shadow: 0 40px 90px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 28px;
+    }
+
+    .slide h1,
+    .slide h2,
+    .slide h3 {
+      margin: 0;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .slide h1 {
+      font-size: clamp(3.2rem, 6vw, 5.4rem);
+      color: #111827;
+    }
+
+    .slide h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      color: #047857;
+    }
+
+    .slide h3 {
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      color: #dc2626;
+    }
+
+    .slide p,
+    .slide ul,
+    .slide ol {
+      margin: 1.1rem 0;
+      line-height: 1.75;
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      max-width: 980px;
+      color: #334155;
+    }
+
+    .slide ul,
+    .slide ol {
+      padding-left: 1.4rem;
+    }
+
+    .slide ul li,
+    .slide ol li {
+      margin: 0.8rem 0;
+    }
+
+    .hero-info {
+      display: grid;
+      grid-template-columns: minmax(420px, 1.4fr) minmax(320px, 0.9fr);
+      gap: 34px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 780px;
+      min-height: 320px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(34, 197, 94, 0.18);
+      background: #ffffff;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-card {
+      display: grid;
+      gap: 18px;
+      padding: 34px;
+      border-radius: 32px;
+      background: linear-gradient(180deg, #ffffff, #eef2ff);
+      border: 1px solid rgba(34, 197, 94, 0.18);
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 0.06);
+    }
+
+    .slide-block,
+    .large-grid .panel {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.05);
+    }
+
+    .highlight {
+      color: #16a34a;
+      font-weight: 700;
+    }
+
+    .emphasis {
+      color: #111827;
+      font-weight: 700;
+    }
+
+    .steps {
+      display: grid;
+      gap: 16px;
+    }
+
+    .steps li {
+      font-size: clamp(1rem, 1.3vw, 1.1rem);
+    }
+
+    .slide strong {
+      color: #f8fafc;
+    }
+
+    .slide quote {
+      display: block;
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      color: #111827;
+      border-left: 4px solid #ef4444;
+      padding-left: 1rem;
+      font-style: italic;
+    }
+
+    .large-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .large-grid .panel h3 {
+      margin-top: 0;
+      font-size: 1.55rem;
+      color: #16a34a;
+    }
+
+    .slide-number {
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 980px) {
+      .presentation {
+        padding: 20px;
+      }
+
+      .large-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .slide {
+        padding: 20px;
+      }
+
+      .hero-image {
+        max-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation" id="presentation">
+    <div class="slide active" data-title="Welcome">
+      <div class="hero-info">
+        <div class="hero-card">
+          <div class="slide-number">Slide 1 of 7</div>
+          <h1>RatRocket Maze Challenge</h1>
+          <p>Presenting a clean, bright demo experience with refined layout, smoother visuals, and keyboard navigation only.</p>
+          <p class="highlight">Powerful bot intelligence on the mat, with a polished display for the audience.</p>
+        </div>
+        <div class="hero-image">
+          <img src="../../docs/BotHome.png" alt="RatRocket demo image" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" data-title="The Problem">
+      <h2>The Problem</h2>
+      <p>Most robotics prototypes get stuck in the “Breadboard Loop.” Loose jumper wires, noise, and inconsistent wiring make the robot behave differently when moved from prototype to real hardware.</p>
+      <ul>
+        <li>Breadboard wiring is fragile.</li>
+        <li>Sensor readings change after reassembly.</li>
+        <li>Calibration must be redone from scratch.</li>
+      </ul>
+      <quote>Loose wiring and fluctuating stray capacitance change sensor behavior, forcing recalibration when moving to final hardware.</quote>
+    </div>
+
+    <div class="slide" data-title="The Solution">
+      <h2>The Solution</h2>
+      <p>RatRocket is built as a modular, production-grade platform that avoids the breadboard loop. It provides reliable hardware, plug-and-play sensors, and a clear demo flow.</p>
+      <div class="large-grid">
+        <div class="panel">
+          <h3>Core board</h3>
+          <ul>
+            <li>STM32F411 for real-time control</li>
+            <li>Integrated N20 motor drivers</li>
+            <li>Wireless provisioning slots for future modules</li>
+            <li>Dedicated IMU mount for stable dead reckoning</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Sensor extension</h3>
+          <ul>
+            <li>Plug-and-play sensor module</li>
+            <li>Supports IR, ToF, and ultrasonic combinations</li>
+            <li>Sensor swaps without rewiring</li>
+            <li>DIP switch configuration for fast setup</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" data-title="Why it matters">
+      <h2>Why it matters</h2>
+      <p>This is not just another maze demo. It is a tool to help learners understand how robotics behaves in the real world.</p>
+      <ul>
+        <li>Shows the gap between simple prototypes and reliable hardware.</li>
+        <li>Demonstrates how the bot makes decisions independently.</li>
+        <li>Lets visitors see a live interplay between the maze, robot, and UI.</li>
+      </ul>
+      <p class="highlight">The website is a display unit. The bot is the brain.</p>
+    </div>
+
+    <div class="slide" data-title="How to play">
+      <h2>How to play the game</h2>
+      <ol class="steps">
+        <li>Open the website and set up the maze using walls, erase, start, and goal tools.</li>
+        <li>Finalize the maze layout before starting the bot run.</li>
+        <li>Connect the RatRocket bot to the bridge hardware and power it on.</li>
+        <li>Start the Python server on port <span class="emphasis">8765</span>.</li>
+        <li>Launch the client that bridges the bot, website, and server.</li>
+        <li>Enter the server URL in the website and click <strong>Connect</strong>.</li>
+        <li>When UART data begins to flow, the bot solves the maze automatically.</li>
+      </ol>
+    </div>
+
+    <div class="slide" data-title="Demo flow">
+      <h2>Demo flow</h2>
+      <div class="large-grid">
+        <div class="panel">
+          <h3>Step-by-step setup</h3>
+          <ul>
+            <li>Build and verify the maze in the browser.</li>
+            <li>Connect the bot and bridge hardware.</li>
+            <li>Run the server and then the client.
+            </li>
+            <li>Enter the WebSocket URL and connect the browser.</li>
+            <li>Watch UART-driven status updates and the bot solving the maze.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>What visitors see</h3>
+          <ul>
+            <li>Interactive maze setup.</li>
+            <li>Live bot position and state in the browser.</li>
+            <li>Automatic maze solving by the bot.</li>
+            <li>Option to change start and goal and run again.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" data-title="Recipe for success">
+      <h2>Presentation recipe</h2>
+      <ul>
+        <li>Start with the problem: why breadboard hardware breaks.</li>
+        <li>Show the solution: stable, modular robot hardware.</li>
+        <li>Explain the game: build the maze, connect the bot, watch it solve.</li>
+        <li>Reassure visitors: the bot makes the decisions, the website shows the story.</li>
+      </ul>
+      <p class="emphasis">The setup is made for a fair: easy to explain, easy to repeat, and fun to watch.</p>
+    </div>
+
+    <div class="slide" data-title="Final message">
+      <h2>MakerFaire Hannover</h2>
+      <p>Invite children and adults to try the RatRocket setup and see how a real robotics project works.</p>
+      <ul>
+        <li>Let them place walls and choose start/goal locations.</li>
+        <li>Explain that the website is the display, not the brain.</li>
+        <li>Watch the bot solve the maze over UART and enjoy the reaction.</li>
+      </ul>
+      <p class="highlight">This demo is about making robotics accessible, reliable, and fun.</p>
+    </div>
+
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let activeIndex = 0;
+
+    const showSlide = (index) => {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === index);
+      });
+      activeIndex = index;
+    };
+
+    const enterFullscreen = () => {
+      if (document.fullscreenElement) return;
+      const element = document.documentElement;
+      if (element.requestFullscreen) {
+        element.requestFullscreen().catch(() => {});
+      } else if (element.webkitRequestFullscreen) {
+        element.webkitRequestFullscreen();
+      }
+    };
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        const nextIndex = event.key === 'ArrowRight'
+          ? (activeIndex + 1) % slides.length
+          : (activeIndex - 1 + slides.length) % slides.length;
+        showSlide(nextIndex);
+        enterFullscreen();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      showSlide(0);
+      enterFullscreen();
+    });
+  </script>
+</body>
+</html>

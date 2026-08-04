@@ -8,6 +8,46 @@ RaspRover is a lightweight maze-navigation prototype that combines a C-based maz
 - A browser-based maze UI for visualizing the environment and testing controls
 - A Python WebSocket/serial bridge for local simulation and hardware integration experiments
 
+## Actual way to run the demo
+
+Follow this flow for the real demo experience:
+
+1. Open the website and build the maze
+   - Open the maze UI in your browser.
+   - Use the wall tool to add walls, the erase tool to remove them, and the start/goal tools to place the start and target cells.
+   - Finalize the maze layout before you start the run.
+
+2. Connect the RatRocket bot
+   - Make sure the RatRocket bot is powered on and connected to the system that will act as the bridge between the website, the Python server, and the bot.
+   - The bot is the component that runs the actual maze-solving logic and decision-making.
+
+3. Start the Python server on port 8765
+   - Run the Python WebSocket server so the website and the bridge client can communicate.
+   - The server acts as the communication hub between the browser UI and the bot-side bridge.
+
+4. Start the client that connects everything together
+   - Launch the client application that talks to:
+     - the Python server,
+     - the RatRocket bot,
+     - and the website.
+   - This client is responsible for relaying information between the display UI and the bot.
+
+5. Enter the webserver URL in the website and connect
+   - In the browser UI, enter the WebSocket URL for the Python server (for example, ws://localhost:8765).
+   - Click Connect so the website begins receiving live updates from the system.
+
+6. Let UART data flow and start solving
+   - Once the communication path is established, data starts flowing over UART between the bridge/client and the bot.
+   - The bot receives the maze state and begins solving the maze on its own.
+
+7. Play around with the maze
+   - You can change the start and goal points in the website at any time.
+   - The bot will recompute and solve the maze based on the updated configuration.
+
+8. Important note
+   - The algorithm and decision-making run on the bot itself.
+   - The website is only a display and interaction layer for setting up the maze and visualizing the run.
+
 ## Documentation
 
 The project documentation set now includes:
