@@ -94,6 +94,34 @@ The browser-based UI lets you see the maze visually, edit walls or positions, an
 ### Python bridge
 The Python tools connect the UI and simulator concepts together for local testing and experimentation.
 
+## Quick start
+
+If you want to understand the project quickly, follow this path:
+
+1. Read the file overview above to see where the solver, UI, and simulation pieces live.
+2. Review [maze.h](maze.h) and [costAlgorithm.c](costAlgorithm.c) to understand the maze model and planning logic.
+3. Open [main.c](main.c) to see how the full loop is wired together.
+4. Launch the web UI and the simulation tools to see the system in motion.
+
+## System flow
+
+```text
+User / UI / Simulator
+        │
+        ▼
+   WebSocket / serial bridge
+        │
+        ▼
+   Maze state + movement commands
+        │
+        ▼
+   C solver
+        │
+        ├─ update walls
+        ├─ propagate costs
+        └─ choose next move
+```
+
 ## How to use the project
 
 ### 1. C solver
